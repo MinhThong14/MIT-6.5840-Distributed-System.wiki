@@ -7,7 +7,7 @@ The implementation of Map-Reduce is in 3 main files in src/mr directory
 ## Overview
 The below image has the complete flow of the application
 ![image](https://github.com/MinhThong14/MIT-6.5840-Distributed-System/assets/64180472/b8c3d680-2722-401a-afca-31ff3153da83)
-https://github.com/nisarg1499/MIT-6.824-Labs/blob/main/docs_solutions/lab1-Distributed_Map_Reduce/system-overview.jpg
+[Source](https://github.com/nisarg1499/MIT-6.824-Labs/blob/main/docs_solutions/lab1-Distributed_Map_Reduce/system-overview.jpg)
 
 ## Details
  ### rpc.go

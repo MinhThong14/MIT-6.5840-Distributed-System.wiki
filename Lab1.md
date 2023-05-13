@@ -26,6 +26,13 @@ The below image has the complete flow of the application
    ```
 
    3. ReportOnMapToMasterArgs : Arguments passed while reporting master on completion of map/reduce job by worker
+   ```
+type  ReportOnMapToMasterArgs  struct {
+	Status					int			-> 0(not started)/1(running)/2(completed)
+	TaskId 					int			-> update the status of particular taskId in master struct, also store temp file location in master struct based on task id (only for map)
+	TempMapFilesLocation 	[]string	-> temp file locations generated during map tasks
+}
+   ```
    4. ReportOnMapToMasterReply (Empty) : From master to worker in reply of report of map/reduce job
 
 

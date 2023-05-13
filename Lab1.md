@@ -45,7 +45,7 @@ This function initializes the master (assign values to Master Struct). In this f
 
    #### 2. GetWorkerTask()
    - Check if all map/reduce tasks are completed
-   - Fetch the map/reduce tasks from mapTasks/reduceTasks from Master and send appropriate parameters in the reply to worker
+   - Fetch the map/reduce tasks from mapTasks/reduceTasks from Coordinator and send appropriate parameters in the reply to worker
    - Reply variables on map task : TaskId, FileName, TaskType, AllTasksDone and NumberOfReducers
    - Reply variables on reduce task : TaskId, TaskType, AllTasksDone, NumberOfReducers, TempMapFilesLocation
    - Change the state of the stage in map/reduce tasks

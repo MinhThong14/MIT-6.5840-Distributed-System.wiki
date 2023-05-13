@@ -63,7 +63,7 @@ type  ReduceTask  struct {
 
    5. Done()
    Check if all map tasks and reduce tasks have been completed -> If so, then do ret = true.
-
+---
  ### rpc.go
  The file contains all RPC definitions. There are 4 definitions were declared and used
    1. GetTaskArgs (empty): Arguments passed while requesting task from master
@@ -88,7 +88,7 @@ type  ReportOnMapToMasterArgs  struct {
 }
    ```
    4. ReportOnMapToMasterReply (Empty) : From master to worker in reply of report of map/reduce job
-
+---
  ### worker.go
    The file includes the implementation of all methods required by worker
    

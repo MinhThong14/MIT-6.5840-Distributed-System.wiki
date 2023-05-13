@@ -14,7 +14,7 @@ The below image has the complete flow of the application
  The file includes implementation of all methods required by coordinator.  
 
  There are 3 definitions were declared and used
-   ####1. Coordinator : Arguments that manages tasks
+   #### 1. Coordinator : Arguments that manages tasks
    ```
 type  Master  struct {
 	mapTasks 				[]MapTask		-> store all map tasks (MapTask struct)
@@ -24,7 +24,7 @@ type  Master  struct {
 	tempMapFilesLocation 	[][]string		-> all temp file locations (sent after map operation -> for further use in reduce)
 }
 ```
-   ####2. MapTask : Arguments of map task send to workers
+   #### 2. MapTask : Arguments of map task send to workers
 ```
 type  MapTask  struct {
 	taskId 		int		-> unique id for every tasks
@@ -32,7 +32,7 @@ type  MapTask  struct {
 	fileName 	string	-> file names stored during initialisation of every task
 }
 ```
-   ###3. ReduceTask : Arguments of reduce task send to workers
+   ### 3. ReduceTask : Arguments of reduce task send to workers
 ```
 type  ReduceTask  struct {
 	taskId 	int		-> unique id for every tasks

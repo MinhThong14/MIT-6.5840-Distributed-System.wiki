@@ -40,28 +40,28 @@ type  ReduceTask  struct {
 }
 ```
    There are 7 methods handling workers and map/reduce tasks
-    1. MakeCoordinator()
+   1. MakeCoordinator()
    This function initializes the master (assign values to Master Struct). In this function, it assigns total number of reduce tasks; iterate over the files and initialize the mapTasks by assigning the index of file as taskId, stage as 0 and fileName. Same goes with reduceTasks.
 
-    2. GetWorkerTask()
-     * Check if all map/reduce tasks are completed
-     * Fetch the map/reduce tasks from mapTasks/reduceTasks from Master and send appropriate parameters in the reply to worker
-     * Reply variables on map task : TaskId, FileName, TaskType, AllTasksDone and NumberOfReducers
-     * Reply variables on reduce task : TaskId, TaskType, AllTasksDone, NumberOfReducers, TempMapFilesLocation
-     * Change the state of the stage in map/reduce tasks
-     * Call TenSecondsCheck{Map/Reduce} function as a go-routine to check the status of the task
-     * At the end mark AllTasksDone as true
+   2. GetWorkerTask()
+    * Check if all map/reduce tasks are completed
+    * Fetch the map/reduce tasks from mapTasks/reduceTasks from Master and send appropriate parameters in the reply to worker
+    * Reply variables on map task : TaskId, FileName, TaskType, AllTasksDone and NumberOfReducers
+    * Reply variables on reduce task : TaskId, TaskType, AllTasksDone, NumberOfReducers, TempMapFilesLocation
+    * Change the state of the stage in map/reduce tasks
+    * Call TenSecondsCheck{Map/Reduce} function as a go-routine to check the status of the task
+    * At the end mark AllTasksDone as true
 
-    3. ReportOnMap()/ReportOnReduce()
-     * For the given taskId, store the TempMapFileLocation sent in args to the tempMapFilesLocation of master struct. (This step is only for Map Task)
-     * Check the status of the task, and update it in the mapTasks
+   3. ReportOnMap()/ReportOnReduce()
+    * For the given taskId, store the TempMapFileLocation sent in args to the tempMapFilesLocation of master struct. (This step is only for Map Task)
+    * Check the status of the task, and update it in the mapTasks
 
-    4. TenSecondsCheckMap()/TenSecondsCheckReduce()
-     * Sleep for 10 seconds
-     * For Map : Check the length of array of tempMapFilesLocation of particular taskId with the number of reduce tasks. If same, it means the task with that taskId has been successfully completed.
+   4. TenSecondsCheckMap()/TenSecondsCheckReduce()
+    * Sleep for 10 seconds
+    * For Map : Check the length of array of tempMapFilesLocation of particular taskId with the number of reduce tasks. If same, it means the task with that taskId has been successfully completed.
     * For Reduce : Check whether the file exists with "mr-out" + (taskId) name. If it exists then task has been successfully executed.
 
-    5. Done()
+   5. Done()
     Check if all map tasks and reduce tasks have been completed -> If so, then do ret = true.
 ---
  ### rpc.go

@@ -41,7 +41,7 @@ type  ReduceTask  struct {
 ```
    #### There are 7 methods handling workers and map/reduce tasks
    #### 1. MakeCoordinator()
-This function initializes the master (assign values to Master Struct). In this function, it assigns total number of reduce tasks; iterate over the files and initialize the mapTasks by assigning the index of file as taskId, stage as 0 and fileName. Same goes with reduceTasks.
+This function initializes the coordinator (assign values to Coordinator Struct). In this function, it assigns total number of reduce tasks; iterate over the files and initialize the mapTasks by assigning the index of file as taskId, stage as 0 and fileName. Same goes with reduceTasks.
 
    #### 2. GetWorkerTask()
    - Check if all map/reduce tasks are completed

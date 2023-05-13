@@ -61,8 +61,9 @@ This function initializes the master (assign values to Master Struct). In this f
    - For Map : Check the length of array of tempMapFilesLocation of particular taskId with the number of reduce tasks. If same, it means the task with that taskId has been successfully completed.
    - For Reduce : Check whether the file exists with "mr-out" + (taskId) name. If it exists then task has been successfully executed.
 
-   #### 5. Done()
-   Check if all map tasks and reduce tasks have been completed -> If so, then do ret = true.
+   #### 5. Done() 
+Check if all map tasks and reduce tasks have been completed -> If so, then do ret = true.
+
 ---
  ### rpc.go
  The file contains all RPC definitions. 

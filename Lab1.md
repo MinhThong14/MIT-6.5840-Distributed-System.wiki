@@ -66,8 +66,8 @@ type  ReduceTask  struct {
 ---
  ### rpc.go
  The file contains all RPC definitions. There are 4 definitions were declared and used
-   **1. GetTaskArgs (empty): Arguments passed while requesting task from master**
-   **2. GetTaskReply : From master to worker in reply to asking of task**
+   1. GetTaskArgs (empty): Arguments passed while requesting task from master
+   2. GetTaskReply : From master to worker in reply to asking of task
    ```
    type  GetTaskReply  struct {
 	TaskId 					int			-> task id from master to worker  
@@ -79,7 +79,7 @@ type  ReduceTask  struct {
 }
    ```
 
-   **3. ReportOnMapToMasterArgs : Arguments passed while reporting master on completion of map/reduce job by worker**
+   3. ReportOnMapToMasterArgs : Arguments passed while reporting master on completion of map/reduce job by worker
    ```
 type  ReportOnMapToMasterArgs  struct {
 	Status					int			-> 0(not started)/1(running)/2(completed)
@@ -87,7 +87,7 @@ type  ReportOnMapToMasterArgs  struct {
 	TempMapFilesLocation 	[]string	-> temp file locations generated during map tasks
 }
    ```
-   **4. ReportOnMapToMasterReply (Empty) : From master to worker in reply of report of map/reduce job**
+   4. ReportOnMapToMasterReply (Empty) : From master to worker in reply of report of map/reduce job
 ---
  ### worker.go
    The file includes the implementation of all methods required by worker
@@ -100,10 +100,10 @@ type  KeyValue  struct {
 }
 ```
   There are 3 methods handling behaviours of a worker
-  **1. Worker()**
+  1. Worker()
   Initially, the worker will ask for a task from master, and based on the results and AllTasksDone variable, the loop will be terminated. First, all the map tasks will be assigned, completed and reported back to master. After that all reduce tasks will be assigned, completed and reported to the master.
 
-  **2. runMap()**
+  2. runMap()
   Below are the main steps of runMap method:
    * Open the file, read contents and close it
    * Execute map function by passing fileName(fetched from task) and the contents of the file
@@ -111,7 +111,7 @@ type  KeyValue  struct {
    * Create a tempFile, store the map results, rename it with mr-x-y.
    * Append the fileName into intermediateLocations variable which will be used while reporting map to master
   
-  **3. runReduce()**
+  3. runReduce()
    Below are the main steps of runReduce function:
     * Open the file, use Decoder to read the exact json, and append the output in intermediate variable.
     * Sort by key

@@ -13,7 +13,7 @@ The below image has the complete flow of the application
  ### coordinatior.go
  The file includes implementation of all methods required by coordinator.  
 
- There are 3 definitions were declared and used
+ #### There are 3 definitions were declared and used
    #### 1. Coordinator : Arguments that manages tasks
    ```
 type  Master  struct {
@@ -39,7 +39,7 @@ type  ReduceTask  struct {
 	stage 	int		-> status of the task, 0/1/2
 }
 ```
-   There are 7 methods handling workers and map/reduce tasks
+   #### There are 7 methods handling workers and map/reduce tasks
    #### 1. MakeCoordinator()
 This function initializes the master (assign values to Master Struct). In this function, it assigns total number of reduce tasks; iterate over the files and initialize the mapTasks by assigning the index of file as taskId, stage as 0 and fileName. Same goes with reduceTasks.
 
@@ -65,9 +65,10 @@ This function initializes the master (assign values to Master Struct). In this f
    Check if all map tasks and reduce tasks have been completed -> If so, then do ret = true.
 ---
  ### rpc.go
- The file contains all RPC definitions. There are 4 definitions were declared and used
-   1. GetTaskArgs (empty): Arguments passed while requesting task from master
-   2. GetTaskReply : From master to worker in reply to asking of task
+ The file contains all RPC definitions. 
+ #### There are 4 definitions were declared and used
+   #### 1. GetTaskArgs (empty): Arguments passed while requesting task from master
+   #### 2. GetTaskReply : From master to worker in reply to asking of task
    ```
    type  GetTaskReply  struct {
 	TaskId 					int			-> task id from master to worker  
@@ -79,7 +80,7 @@ This function initializes the master (assign values to Master Struct). In this f
 }
    ```
 
-   3. ReportOnMapToMasterArgs : Arguments passed while reporting master on completion of map/reduce job by worker
+   #### 3. ReportOnMapToMasterArgs : Arguments passed while reporting master on completion of map/reduce job by worker
    ```
 type  ReportOnMapToMasterArgs  struct {
 	Status					int			-> 0(not started)/1(running)/2(completed)
@@ -87,19 +88,19 @@ type  ReportOnMapToMasterArgs  struct {
 	TempMapFilesLocation 	[]string	-> temp file locations generated during map tasks
 }
    ```
-   4. ReportOnMapToMasterReply (Empty) : From master to worker in reply of report of map/reduce job
+   #### 4. ReportOnMapToMasterReply (Empty) : From master to worker in reply of report of map/reduce job
 ---
  ### worker.go
    The file includes the implementation of all methods required by worker
    
-   The KeyValue struct is used for storing key values of map
+   #### The KeyValue struct is used for storing key values of map
    ```
 type  KeyValue  struct {
 	Key 	string
 	Value 	string
 }
 ```
-  There are 3 methods handling behaviours of a worker
+  #### There are 3 methods handling behaviours of a worker
   #### 1. Worker()
   Initially, the worker will ask for a task from master, and based on the results and AllTasksDone variable, the loop will be terminated. First, all the map tasks will be assigned, completed and reported back to master. After that all reduce tasks will be assigned, completed and reported to the master.
 

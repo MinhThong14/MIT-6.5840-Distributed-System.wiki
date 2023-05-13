@@ -14,7 +14,7 @@ The below image has the complete flow of the application
  The file includes implementation of all methods required by coordinator.  
 
  There are 3 definitions were declared and used
-   1. Coordinator : Arguments that manages tasks
+   **1. Coordinator : Arguments that manages tasks**
    ```
 type  Master  struct {
 	mapTasks 				[]MapTask		-> store all map tasks (MapTask struct)
@@ -24,7 +24,7 @@ type  Master  struct {
 	tempMapFilesLocation 	[][]string		-> all temp file locations (sent after map operation -> for further use in reduce)
 }
 ```
-   2. MapTask : Arguments of map task send to workers
+   **2. MapTask : Arguments of map task send to workers**
 ```
 type  MapTask  struct {
 	taskId 		int		-> unique id for every tasks
@@ -32,7 +32,7 @@ type  MapTask  struct {
 	fileName 	string	-> file names stored during initialisation of every task
 }
 ```
-   3. ReduceTask : Arguments of reduce task send to workers
+   **3. ReduceTask : Arguments of reduce task send to workers**
 ```
 type  ReduceTask  struct {
 	taskId 	int		-> unique id for every tasks
@@ -40,34 +40,34 @@ type  ReduceTask  struct {
 }
 ```
    There are 7 methods handling workers and map/reduce tasks
-   1. MakeCoordinator()
+   **1. MakeCoordinator()**
    This function initializes the master (assign values to Master Struct). In this function, it assigns total number of reduce tasks; iterate over the files and initialize the mapTasks by assigning the index of file as taskId, stage as 0 and fileName. Same goes with reduceTasks.
 
-   2. GetWorkerTask()
-   * Check if all map/reduce tasks are completed
-   * Fetch the map/reduce tasks from mapTasks/reduceTasks from Master and send appropriate parameters in the reply to worker
-   * Reply variables on map task : TaskId, FileName, TaskType, AllTasksDone and NumberOfReducers
-   * Reply variables on reduce task : TaskId, TaskType, AllTasksDone, NumberOfReducers, TempMapFilesLocation
-   * Change the state of the stage in map/reduce tasks
-   * Call TenSecondsCheck{Map/Reduce} function as a go-routine to check the status of the task
-   * At the end mark AllTasksDone as true
+   **2. GetWorkerTask()**
+    * Check if all map/reduce tasks are completed
+    * Fetch the map/reduce tasks from mapTasks/reduceTasks from Master and send appropriate parameters in the reply to worker
+    * Reply variables on map task : TaskId, FileName, TaskType, AllTasksDone and NumberOfReducers
+    * Reply variables on reduce task : TaskId, TaskType, AllTasksDone, NumberOfReducers, TempMapFilesLocation
+    * Change the state of the stage in map/reduce tasks
+    * Call TenSecondsCheck{Map/Reduce} function as a go-routine to check the status of the task
+    * At the end mark AllTasksDone as true
 
-   3. ReportOnMap()/ReportOnReduce()
-   * For the given taskId, store the TempMapFileLocation sent in args to the tempMapFilesLocation of master struct. (This step is only for Map Task)
-   * Check the status of the task, and update it in the mapTasks
+   **3. ReportOnMap()/ReportOnReduce()**
+    * For the given taskId, store the TempMapFileLocation sent in args to the tempMapFilesLocation of master struct. (This step is only for Map Task)
+    * Check the status of the task, and update it in the mapTasks
 
-   4. TenSecondsCheckMap()/TenSecondsCheckReduce()
-   * Sleep for 10 seconds
-   * For Map : Check the length of array of tempMapFilesLocation of particular taskId with the number of reduce tasks. If same, it means the task with that taskId has been successfully completed.
-   * For Reduce : Check whether the file exists with "mr-out" + (taskId) name. If it exists then task has been successfully executed.
+   **4. TenSecondsCheckMap()/TenSecondsCheckReduce()**
+    * Sleep for 10 seconds
+    * For Map : Check the length of array of tempMapFilesLocation of particular taskId with the number of reduce tasks. If same, it means the task with that taskId has been successfully completed.
+    * For Reduce : Check whether the file exists with "mr-out" + (taskId) name. If it exists then task has been successfully executed.
 
-   5. Done()
+   **5. Done()**
    Check if all map tasks and reduce tasks have been completed -> If so, then do ret = true.
 ---
  ### rpc.go
  The file contains all RPC definitions. There are 4 definitions were declared and used
-   1. GetTaskArgs (empty): Arguments passed while requesting task from master
-   2. GetTaskReply : From master to worker in reply to asking of task
+   **1. GetTaskArgs (empty): Arguments passed while requesting task from master**
+   **2. GetTaskReply : From master to worker in reply to asking of task**
    ```
    type  GetTaskReply  struct {
 	TaskId 					int			-> task id from master to worker  
@@ -79,7 +79,7 @@ type  ReduceTask  struct {
 }
    ```
 
-   3. ReportOnMapToMasterArgs : Arguments passed while reporting master on completion of map/reduce job by worker
+   **3. ReportOnMapToMasterArgs : Arguments passed while reporting master on completion of map/reduce job by worker**
    ```
 type  ReportOnMapToMasterArgs  struct {
 	Status					int			-> 0(not started)/1(running)/2(completed)
@@ -87,7 +87,7 @@ type  ReportOnMapToMasterArgs  struct {
 	TempMapFilesLocation 	[]string	-> temp file locations generated during map tasks
 }
    ```
-   4. ReportOnMapToMasterReply (Empty) : From master to worker in reply of report of map/reduce job
+   **4. ReportOnMapToMasterReply (Empty) : From master to worker in reply of report of map/reduce job**
 ---
  ### worker.go
    The file includes the implementation of all methods required by worker
@@ -100,10 +100,10 @@ type  KeyValue  struct {
 }
 ```
   There are 3 methods handling behaviours of a worker
-  1. Worker()
+  **1. Worker()**
   Initially, the worker will ask for a task from master, and based on the results and AllTasksDone variable, the loop will be terminated. First, all the map tasks will be assigned, completed and reported back to master. After that all reduce tasks will be assigned, completed and reported to the master.
 
-  2. runMap()
+  **2. runMap()**
   Below are the main steps of runMap method:
    * Open the file, read contents and close it
    * Execute map function by passing fileName(fetched from task) and the contents of the file
@@ -111,7 +111,7 @@ type  KeyValue  struct {
    * Create a tempFile, store the map results, rename it with mr-x-y.
    * Append the fileName into intermediateLocations variable which will be used while reporting map to master
   
-  3. runReduce()
+  **3. runReduce()**
    Below are the main steps of runReduce function:
     * Open the file, use Decoder to read the exact json, and append the output in intermediate variable.
     * Sort by key

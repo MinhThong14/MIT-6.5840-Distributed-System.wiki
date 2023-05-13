@@ -32,7 +32,7 @@ type  MapTask  struct {
 	fileName 	string	-> file names stored during initialisation of every task
 }
 ```
-   ### 3. ReduceTask : Arguments of reduce task send to workers
+   #### 3. ReduceTask : Arguments of reduce task send to workers
 ```
 type  ReduceTask  struct {
 	taskId 	int		-> unique id for every tasks
